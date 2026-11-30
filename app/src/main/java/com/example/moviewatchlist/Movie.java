@@ -6,7 +6,7 @@ public class Movie {
     private String genre;
     private int year;
     private String status;      // "Want to Watch", "Watching" or "Watched"
-    private String platforms;   // e.g. "Netflix,Disney+"
+    private String platforms;   // e.g. "Netflix,Shahid,etc"
     private int rating;         // 0 = not rated, 1-5 when Watched
 
     public Movie() { }

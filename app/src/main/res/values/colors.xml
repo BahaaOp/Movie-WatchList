@@ -2,4 +2,8 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="blue">#FF0027FF</color>
+    <color name="yellow">#FFFFEB3B</color>
+    <color name="gold">#FFFFC107</color>
+    <color name="wine">#FF1E0F0F</color>
 </resources>

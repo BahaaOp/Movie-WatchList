@@ -1,3 +1,80 @@
+
 <resources>
+
+    <!-- Application -->
     <string name="app_name">MovieWatchlist</string>
+
+    <!-- Menu Screen -->
+    <string name="menu_title">Movie Watchlist</string>
+    <string name="add_movie">Add Movie</string>
+    <string name="view_movies">View Movies</string>
+    <string name="search">Search</string>
+    <string name="about">About</string>
+    <string name="exit">Exit</string>
+
+    <!-- Registration Screen -->
+    <string name="movie_title">Movie Title</string>
+    <string name="genre">Genre</string>
+    <string name="release_year">Release Year</string>
+    <string name="watch_status">Watch Status</string>
+    <string name="streaming_platforms">Streaming Platforms</string>
+    <string name="rating">Rating</string>
+    <string name="save_movie">Save Movie</string>
+
+    <!-- Watch Statuses -->
+    <string name="want_to_watch">Want to Watch</string>
+    <string name="watching">Watching</string>
+    <string name="watched">Watched</string>
+
+    <!-- Streaming Platforms -->
+    <string name="netflix">Netflix</string>
+    <string name="prime_video">Prime Video</string>
+    <string name="disney_plus">Disney+</string>
+    <string name="hbo_max">HBO Max</string>
+    <string name="apple_tv_plus">Apple TV+</string>
+
+    <!-- Movie List Screen -->
+    <string name="movie_list">Movie List</string>
+    <string name="search_hint">Search movies...</string>
+    <string name="all_genres">All Genres</string>
+    <string name="all_statuses">All Statuses</string>
+    <string name="all_platforms">All Platforms</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="no_movies">No movies found</string>
+
+    <!-- Genres Array -->
+    <string-array name="genres">
+        <item>Action</item>
+        <item>Adventure</item>
+        <item>Animation</item>
+        <item>Comedy</item>
+        <item>Crime</item>
+        <item>Drama</item>
+        <item>Fantasy</item>
+        <item>Horror</item>
+        <item>Mystery</item>
+        <item>Romance</item>
+        <item>Sci-Fi</item>
+        <item>Thriller</item>
+        <item>Documentary</item>
+        <item>Other</item>
+    </string-array>
+
+    <!-- Statuses Array -->
+    <string-array name="statuses">
+        <item>@string/want_to_watch</item>
+        <item>@string/watching</item>
+        <item>@string/watched</item>
+    </string-array>
+
+    <!-- Platforms Array -->
+    <string-array name="platforms">
+        <item>@string/netflix</item>
+        <item>@string/prime_video</item>
+        <item>@string/disney_plus</item>
+        <item>@string/hbo_max</item>
+        <item>@string/apple_tv_plus</item>
+    </string-array>
+
 </resources>
