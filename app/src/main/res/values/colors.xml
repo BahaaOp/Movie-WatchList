@@ -6,4 +6,21 @@
     <color name="yellow">#FFFFEB3B</color>
     <color name="gold">#FFFFC107</color>
     <color name="wine">#FF1E0F0F</color>
+    <color name="midnight_navy">#0B1220</color>
+    <color name="deep_navy_blue">#0F1D33</color>
+    <color name="dark_steel_blue">#1A2D48</color>
+    <color name="slate_blue">#39516B</color>
+    <color name="emerald_green">#22C55E</color>
+    <color name="royal_blue">#3B82F6</color>
+    <color name="off_white">#F5F7FA</color>
+    <color name="silver_blue">#B7C5D6</color>
+    <color name="coral_red">#FF6969</color>
+    <color name="amber_gold">#FFC107</color>
+    <color name="dark_emerald_green">#06472C</color>
+    <color name="mint_green">#5CF59A</color>
+    <color name="dark_amber">#493600</color>
+    <color name="golden_yellow">#FFD166</color>
+    <color name="deep_ocean_blue">#103B70</color>
+    <color name="light_sky_blue">#93C5FD</color>
+    <color name="transparent">#00000000</color>
 </resources>

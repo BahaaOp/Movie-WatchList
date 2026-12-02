@@ -1,9 +1,39 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MovieWatchlist" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+<resources>
+
+    <style name="Base.Theme.MovieWatchlist"
+        parent="Theme.Material3.Dark.NoActionBar">
+
+        <!-- Primary Colors -->
+        <item name="colorPrimary">@color/emerald_green</item>
+        <item name="colorOnPrimary">@color/midnight_navy</item>
+        <item name="colorSecondary">@color/royal_blue</item>
+        <item name="colorOnSecondary">@color/off_white</item>
+
+        <!-- Background and Surface -->
+        <item name="android:windowBackground">@color/midnight_navy</item>
+        <item name="colorSurface">@color/deep_navy_blue</item>
+        <item name="colorOnSurface">@color/off_white</item>
+        <item name="colorOutline">@color/slate_blue</item>
+
+        <!-- Text Colors -->
+        <item name="android:textColorPrimary">@color/off_white</item>
+        <item name="android:textColorSecondary">@color/silver_blue</item>
+        <item name="android:textColorHint">@color/silver_blue</item>
+
+        <!-- Interactive Controls -->
+        <item name="colorControlActivated">@color/emerald_green</item>
+        <item name="colorControlNormal">@color/silver_blue</item>
+        <item name="colorError">@color/coral_red</item>
+
+        <!-- System Bars -->
+        <item name="android:statusBarColor">@color/midnight_navy</item>
+        <item name="android:navigationBarColor">@color/midnight_navy</item>
+        <item name="android:windowLightStatusBar">false</item>
+
     </style>
 
-    <style name="Theme.MovieWatchlist" parent="Base.Theme.MovieWatchlist" />
+    <style name="Theme.MovieWatchlist"
+        parent="Base.Theme.MovieWatchlist" />
+
 </resources>
