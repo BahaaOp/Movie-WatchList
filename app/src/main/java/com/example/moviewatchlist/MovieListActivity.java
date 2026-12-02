@@ -2,6 +2,7 @@ package com.example.moviewatchlist;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.ImageButton;
 import android.view.View;
 import android.widget.Button; //here new import
 import android.widget.EditText;
@@ -18,9 +19,21 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MovieListActivity extends AppCompatActivity {
 
+    ImageButton btnBack;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_movie_list);
+
+        btnBack = findViewById(R.id.btnBack);
+
+        // back button please dont modify
+        btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
     }
 }
