@@ -1,10 +1,324 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?><androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/midnight_navy"
+    android:fitsSystemWindows="true"
     tools:context=".RegistrationActivity">
+
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Header -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@color/transparent"
+                    android:contentDescription="Back"
+                    app:srcCompat="@drawable/ic_mw_back" />
+
+                <TextView
+                    android:id="@+id/tvRegistrationTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="@string/add_movie"
+                    android:textColor="@color/off_white"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <!-- Movie Title -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/movie_title"
+                android:textColor="@color/off_white"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etTitle"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_input"
+                android:hint="Enter movie title"
+                android:inputType="textCapWords"
+                android:maxLines="1"
+                android:textColor="@color/off_white"
+                android:textColorHint="@color/silver_blue"
+                android:textSize="16sp" />
+
+            <!-- Genre and Release Year -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="horizontal">
+
+                <!-- Genre -->
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/genre"
+                        android:textColor="@color/off_white"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_input"
+                        android:padding="0dp"
+                        android:minHeight="48dp"
+                        android:gravity="center_vertical">
+
+                        <Spinner
+                            android:id="@+id/spGenre"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:entries="@array/genres"
+                            android:spinnerMode="dropdown"
+                            android:popupBackground="@color/deep_navy_blue" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Release Year -->
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/release_year"
+                        android:textColor="@color/off_white"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etYear"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_input"
+                        android:hint="2026"
+                        android:inputType="number"
+                        android:maxLength="4"
+                        android:textColor="@color/off_white"
+                        android:textColorHint="@color/silver_blue"
+                        android:textSize="16sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Watch Status -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/watch_status"
+                android:textColor="@color/off_white"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rgStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical"
+                android:checkedButton="@id/rbWantToWatch">
+
+                <RadioButton
+                    android:id="@+id/rbWantToWatch"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="@string/want_to_watch"
+                    android:textColor="@color/off_white"
+                    android:textSize="16sp" />
+
+                <RadioButton
+                    android:id="@+id/rbWatching"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="@string/watching"
+                    android:textColor="@color/off_white"
+                    android:textSize="16sp" />
+
+                <RadioButton
+                    android:id="@+id/rbWatched"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="@string/watched"
+                    android:textColor="@color/off_white"
+                    android:textSize="16sp" />
+
+            </RadioGroup>
+
+            <!-- Divider -->
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:background="@color/slate_blue" />
+
+            <!-- Streaming Platforms -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/streaming_platforms"
+                android:textColor="@color/off_white"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cbNetflix"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/netflix"
+                android:textColor="@color/off_white"
+                android:textSize="16sp" />
+
+            <CheckBox
+                android:id="@+id/cbPrimeVideo"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/prime_video"
+                android:textColor="@color/off_white"
+                android:textSize="16sp" />
+
+            <CheckBox
+                android:id="@+id/cbDisneyPlus"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/disney_plus"
+                android:textColor="@color/off_white"
+                android:textSize="16sp" />
+
+            <CheckBox
+                android:id="@+id/cbHboMax"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/hbo_max"
+                android:textColor="@color/off_white"
+                android:textSize="16sp" />
+
+            <CheckBox
+                android:id="@+id/cbAppleTvPlus"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/apple_tv_plus"
+                android:textColor="@color/off_white"
+                android:textSize="16sp" />
+
+            <!-- Divider -->
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:background="@color/slate_blue" />
+
+            <!-- Rating -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/rating"
+                android:textColor="@color/off_white"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <RatingBar
+                android:id="@+id/rbRating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:numStars="5"
+                android:stepSize="1"
+                android:rating="0"
+                android:enabled="false"
+                android:progressTint="@color/amber_gold"
+                android:secondaryProgressTint="@color/amber_gold"
+                android:progressBackgroundTint="@color/slate_blue" />
+
+            <!-- Save Movie Button -->
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSave"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_button_primary"
+                app:backgroundTint="@null"
+                android:drawableStart="@drawable/ic_mw_save"
+                app:drawableTint="@color/midnight_navy"
+                android:drawablePadding="12dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="@string/save_movie"
+                android:textAllCaps="false"
+                android:textColor="@color/midnight_navy"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
