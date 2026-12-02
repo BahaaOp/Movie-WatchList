@@ -3,10 +3,19 @@ package com.example.moviewatchlist;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
+import android.widget.Button; //here new import
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.RadioButton;
+import android.widget.Spinner;
+import android.widget.TextView;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 public class MenuActivity extends AppCompatActivity {
 
@@ -17,14 +26,13 @@ public class MenuActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_menu);
 
-        // Connect buttons with XML
         btnAddMovie = findViewById(R.id.btnAddMovie);
         btnViewMovies = findViewById(R.id.btnViewMovies);
         btnSearch = findViewById(R.id.btnSearch);
         btnAbout = findViewById(R.id.btnAbout);
         btnExit = findViewById(R.id.btnExit);
 
-        // Add Movie
+        // adding movies activity
         btnAddMovie.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -34,7 +42,7 @@ public class MenuActivity extends AppCompatActivity {
             }
         });
 
-        // View Movies
+        // viewing movies activity
         btnViewMovies.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -44,7 +52,7 @@ public class MenuActivity extends AppCompatActivity {
             }
         });
 
-        // Search
+        // searching movies activity
         btnSearch.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -55,7 +63,7 @@ public class MenuActivity extends AppCompatActivity {
             }
         });
 
-        // About
+        // about activity
         btnAbout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -67,7 +75,7 @@ public class MenuActivity extends AppCompatActivity {
             }
         });
 
-        // Exit
+        // for exiting activity
         btnExit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
