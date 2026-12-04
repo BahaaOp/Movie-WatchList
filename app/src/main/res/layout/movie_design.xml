@@ -5,101 +5,145 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
+    android:layout_marginBottom="14dp"
     android:background="@drawable/bg_movie_card"
-    android:padding="16dp">
+    android:backgroundTint="#242428"
+    android:padding="12dp">
 
-    <!-- Movie Title -->
+    <!-- Movie Poster -->
 
-    <TextView
-        android:id="@+id/tvTitle"
+    <ImageView
+        android:id="@+id/imgPoster"
+        android:layout_width="88dp"
+        android:layout_height="132dp"
+        android:background="@drawable/bg_button_secondary"
+        android:backgroundTint="#18181B"
+        android:clipToOutline="true"
+        android:scaleType="centerInside"
+        android:contentDescription="Movie poster"
+        app:srcCompat="@drawable/ic_mw_logo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0" />
+
+    <!-- Movie Information -->
+
+    <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textColor="@color/off_white"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        tools:text="Inception"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <!-- Genre -->
-
-    <TextView
-        android:id="@+id/tvGenre"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:textColor="@color/silver_blue"
-        android:textSize="14sp"
-        tools:text="Sci-Fi"
-        app:layout_constraintTop_toBottomOf="@id/tvTitle"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <!-- Separator -->
-
-    <TextView
-        android:id="@+id/tvSeparator"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:text="·"
-        android:textColor="@color/silver_blue"
-        app:layout_constraintStart_toEndOf="@id/tvGenre"
-        app:layout_constraintBaseline_toBaselineOf="@id/tvGenre" />
-
-    <!-- Release Year -->
-
-    <TextView
-        android:id="@+id/tvYear"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:textColor="@color/silver_blue"
-        android:textSize="14sp"
-        tools:text="2010"
-        app:layout_constraintStart_toEndOf="@id/tvSeparator"
-        app:layout_constraintBaseline_toBaselineOf="@id/tvGenre" />
-
-    <!-- Watch Status -->
-
-    <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_status_watched"
-        android:textColor="@color/mint_green"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        tools:text="Watched"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btnEdit"
-        app:layout_constraintBottom_toBottomOf="@id/btnEdit" />
-
-    <!-- Delete Button -->
-
-    <ImageButton
-        android:id="@+id/btnDelete"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="12dp"
-        android:background="@color/transparent"
-        android:contentDescription="@string/delete"
-        app:srcCompat="@drawable/ic_mw_delete"
-        app:layout_constraintTop_toBottomOf="@id/tvGenre"
+        android:layout_marginStart="14dp"
+        android:orientation="vertical"
+        app:layout_constraintStart_toEndOf="@id/imgPoster"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
 
-    <!-- Edit Button -->
+        <!-- Movie Title -->
 
-    <ImageButton
-        android:id="@+id/btnEdit"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="@color/transparent"
-        android:contentDescription="@string/edit"
-        app:srcCompat="@drawable/ic_mw_edit"
-        app:layout_constraintEnd_toStartOf="@id/btnDelete"
-        app:layout_constraintTop_toTopOf="@id/btnDelete" />
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            tools:text="Inception" />
+
+        <!-- Genre and Release Year -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvGenre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="#A1A1AA"
+                android:textSize="13sp"
+                tools:text="Sci-Fi" />
+
+            <TextView
+                android:id="@+id/tvSeparator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:text="·"
+                android:textColor="#71717A"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvYear"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#A1A1AA"
+                android:textSize="13sp"
+                tools:text="2010" />
+
+        </LinearLayout>
+
+        <!-- Watch Status Badge -->
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_status_watched"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:textColor="@color/mint_green"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="Watched" />
+
+        <!-- Edit and Delete Buttons -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <!-- Edit Movie Button -->
+
+            <ImageButton
+                android:id="@+id/btnEdit"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_button_secondary"
+                android:backgroundTint="#18181B"
+                android:contentDescription="@string/edit"
+                android:scaleType="centerInside"
+                app:srcCompat="@drawable/ic_mw_edit"
+                app:tint="#FFFFFF" />
+
+            <!-- Delete Movie Button -->
+
+            <ImageButton
+                android:id="@+id/btnDelete"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_button_secondary"
+                android:backgroundTint="#450A0A"
+                android:contentDescription="@string/delete"
+                android:scaleType="centerInside"
+                app:srcCompat="@drawable/ic_mw_delete"
+                app:tint="#FF6969" />
+
+        </LinearLayout>
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

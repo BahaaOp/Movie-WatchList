@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/midnight_navy"
+    android:background="#0D0D0F"
     android:fitsSystemWindows="true"
     tools:context=".MovieDetailsActivity">
 
@@ -24,43 +24,52 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="24dp">
 
-            <!-- Header -->
+            <!-- Screen Header -->
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
                 <ImageButton
                     android:id="@+id/btnBack"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:background="@color/transparent"
+                    android:background="@drawable/bg_button_secondary"
+                    android:backgroundTint="#242428"
                     android:contentDescription="Back"
-                    app:srcCompat="@drawable/ic_mw_back" />
+                    android:scaleType="centerInside"
+                    app:srcCompat="@drawable/ic_mw_back"
+                    app:tint="#FFFFFF" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="Movie Details"
-                    android:textColor="@color/off_white"
-                    android:textSize="24sp"
+                    android:layout_marginStart="16dp"
+                    android:letterSpacing="0.12"
+                    android:text="MOVIE DETAILS"
+                    android:textColor="#A1A1AA"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
             </LinearLayout>
 
-            <!-- Movie Icon -->
+            <!-- Movie Poster -->
 
             <ImageView
-                android:layout_width="100dp"
-                android:layout_height="100dp"
+                android:id="@+id/imgDetailsPoster"
+                android:layout_width="160dp"
+                android:layout_height="240dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="24dp"
-                android:contentDescription="@string/movie_title"
+                android:layout_marginTop="28dp"
+                android:background="@drawable/bg_button_secondary"
+                android:backgroundTint="#18181B"
+                android:clipToOutline="true"
+                android:contentDescription="Movie poster"
+                android:scaleType="centerInside"
                 app:srcCompat="@drawable/ic_mw_logo" />
 
             <!-- Movie Title -->
@@ -69,50 +78,51 @@
                 android:id="@+id/tvDetailsTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="24dp"
+                android:fontFamily="sans-serif-black"
                 android:gravity="center"
-                android:textColor="@color/off_white"
-                android:textSize="30sp"
-                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:textSize="32sp"
                 tools:text="Inception" />
 
-            <!-- Genre and Year -->
+            <!-- Genre and Release Year -->
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:orientation="horizontal"
-                android:gravity="center">
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/tvDetailsGenre"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/silver_blue"
-                    android:textSize="16sp"
+                    android:textColor="#A1A1AA"
+                    android:textSize="15sp"
                     tools:text="Sci-Fi" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginEnd="8dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
                     android:text="·"
-                    android:textColor="@color/silver_blue"
-                    android:textSize="16sp" />
+                    android:textColor="#FF505A"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvDetailsYear"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/silver_blue"
-                    android:textSize="16sp"
+                    android:textColor="#A1A1AA"
+                    android:textSize="15sp"
                     tools:text="2010" />
 
             </LinearLayout>
 
-            <!-- Watch Status -->
+            <!-- Watch Status Badge -->
 
             <TextView
                 android:id="@+id/tvDetailsStatus"
@@ -121,89 +131,140 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="16dp"
                 android:background="@drawable/bg_status_watched"
-                android:textColor="@color/mint_green"
-                android:textSize="14sp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:textColor="#5CF59A"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 tools:text="Watched" />
 
-            <!-- Divider -->
+            <!-- Section Divider -->
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginTop="28dp"
-                android:background="@color/slate_blue" />
+                android:background="#3F3F46" />
 
-            <!-- Streaming Platforms -->
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="@string/streaming_platforms"
-                android:textColor="@color/silver_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+            <!-- Streaming Platforms Section -->
 
             <TextView
-                android:id="@+id/tvDetailsPlatforms"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_input"
-                android:textColor="@color/off_white"
-                android:textSize="16sp"
-                tools:text="Netflix, Prime Video" />
-
-            <!-- Divider -->
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
                 android:layout_marginTop="24dp"
-                android:background="@color/slate_blue" />
-
-            <!-- Rating -->
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="@string/rating"
-                android:textColor="@color/silver_blue"
-                android:textSize="16sp"
+                android:letterSpacing="0.12"
+                android:text="01 / WHERE TO WATCH"
+                android:textColor="#FF505A"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <RatingBar
-                android:id="@+id/rbDetailsRating"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="12dp"
-                android:numStars="5"
-                android:stepSize="1"
-                android:isIndicator="true"
-                android:progressTint="@color/amber_gold"
-                android:secondaryProgressTint="@color/amber_gold"
-                android:progressBackgroundTint="@color/slate_blue"
-                tools:rating="5" />
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_movie_card"
+                android:backgroundTint="#242428"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/streaming_platforms"
+                    android:textColor="#A1A1AA"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvDetailsPlatforms"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="4dp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    tools:text="Netflix, Prime Video" />
+
+            </LinearLayout>
+
+            <!-- Personal Rating Section -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:letterSpacing="0.12"
+                android:text="02 / YOUR RATING"
+                android:textColor="#FF505A"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_movie_card"
+                android:backgroundTint="#242428"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Personal movie rating"
+                    android:textColor="#A1A1AA"
+                    android:textSize="14sp" />
+
+                <RatingBar
+                    android:id="@+id/rbDetailsRating"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="10dp"
+                    android:numStars="5"
+                    android:stepSize="1"
+                    android:isIndicator="true"
+                    android:progressTint="#F5C518"
+                    android:secondaryProgressTint="#F5C518"
+                    android:progressBackgroundTint="#52525B"
+                    tools:rating="5" />
+
+            </LinearLayout>
+
+            <!-- Movie Management Section -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:letterSpacing="0.12"
+                android:text="03 / MANAGE MOVIE"
+                android:textColor="#FF505A"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <!-- Edit Movie Button -->
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnEditMovie"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="32dp"
+                android:layout_height="60dp"
+                android:layout_marginTop="14dp"
                 android:background="@drawable/bg_button_primary"
-                app:backgroundTint="@null"
+                app:backgroundTint="#E50914"
                 android:drawableStart="@drawable/ic_mw_edit"
-                app:drawableTint="@color/midnight_navy"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
+                app:drawableTint="#FFFFFF"
+                android:drawablePadding="12dp"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:gravity="center"
                 android:text="Edit Movie"
                 android:textAllCaps="false"
-                android:textColor="@color/midnight_navy"
+                android:textColor="#FFFFFF"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -214,16 +275,32 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="12dp"
-                android:layout_marginBottom="16dp"
                 android:background="@drawable/bg_button_secondary"
-                app:backgroundTint="@null"
+                app:backgroundTint="#450A0A"
                 android:drawableStart="@drawable/ic_mw_delete"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
+                app:drawableTint="#FF6969"
+                android:drawablePadding="12dp"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:gravity="center"
                 android:text="Delete Movie"
                 android:textAllCaps="false"
-                android:textColor="@color/coral_red"
-                android:textSize="17sp" />
+                android:textColor="#FF6969"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- Footer -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:layout_marginBottom="12dp"
+                android:gravity="center"
+                android:letterSpacing="0.15"
+                android:text="MADE FOR MOVIE LOVERS"
+                android:textColor="#A1A1AA"
+                android:textSize="10sp" />
 
         </LinearLayout>
 

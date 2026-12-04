@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/midnight_navy"
+    android:background="#0D0D0F"
     android:fitsSystemWindows="true"
     tools:context=".MovieListActivity">
 
@@ -15,136 +16,272 @@
         android:id="@+id/btnBack"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:background="@color/transparent"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_button_secondary"
+        android:backgroundTint="#242428"
         android:contentDescription="Back"
+        android:scaleType="centerInside"
+        app:srcCompat="@drawable/ic_mw_back"
+        app:tint="#FFFFFF"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/ic_mw_back" />
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Header Label -->
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:letterSpacing="0.12"
+        android:text="YOUR COLLECTION"
+        android:textColor="#A1A1AA"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toEndOf="@id/btnBack"
+        app:layout_constraintTop_toTopOf="@id/btnBack"
+        app:layout_constraintBottom_toBottomOf="@id/btnBack" />
 
     <!-- Screen Title -->
 
     <TextView
         android:id="@+id/tvListTitle"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="20dp"
+        android:fontFamily="sans-serif-black"
         android:text="My Movies"
-        android:textColor="@color/off_white"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="@id/btnBack"
-        app:layout_constraintStart_toEndOf="@id/btnBack"
-        app:layout_constraintTop_toTopOf="@id/btnBack" />
+        android:textColor="#FFFFFF"
+        android:textSize="34sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnBack" />
+
+    <!-- Screen Subtitle -->
+
+    <TextView
+        android:id="@+id/tvListSubtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="6dp"
+        android:text="Every movie. All in one place."
+        android:textColor="#A1A1AA"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvListTitle" />
 
     <!-- Search Field -->
 
     <EditText
         android:id="@+id/etSearch"
         android:layout_width="0dp"
-        android:layout_height="52dp"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="20dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="24dp"
         android:background="@drawable/bg_input"
         android:drawableStart="@drawable/ic_mw_search"
-        android:drawablePadding="12dp"
+        android:drawableTint="#FF505A"
+        android:drawablePadding="14dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
         android:hint="@string/search_hint"
         android:inputType="text"
         android:maxLines="1"
-        android:textColor="@color/off_white"
-        android:textColorHint="@color/silver_blue"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#A1A1AA"
+        android:textSize="15sp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnBack" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvListSubtitle" />
 
-    <!-- Filters -->
-
+    <!-- Filter Section -->
 
     <LinearLayout
         android:id="@+id/filterLayout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="20dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="18dp"
         android:baselineAligned="false"
         android:orientation="horizontal"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/etSearch">
+
+        <!-- Watch Status Filter -->
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:layout_marginEnd="6dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/bg_input"
-            android:padding="0dp">
+            android:layout_marginEnd="6dp"
+            android:orientation="vertical">
 
-            <Spinner
-                android:id="@+id/spFilterStatus"
+            <TextView
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:minHeight="48dp"
-                android:popupBackground="@color/deep_navy_blue"
-                android:spinnerMode="dropdown" />
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:letterSpacing="0.08"
+                android:labelFor="@id/spFilterStatus"
+                android:text="WATCH STATUS"
+                android:textColor="#A1A1AA"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:gravity="center_vertical"
+                android:padding="0dp">
+
+                <Spinner
+                    android:id="@+id/spFilterStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:minHeight="48dp"
+                    android:popupBackground="#242428"
+                    android:spinnerMode="dropdown" />
+
+            </LinearLayout>
 
         </LinearLayout>
 
+        <!-- Genre Filter -->
+
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:layout_marginStart="6dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/bg_input"
-            android:padding="0dp">
+            android:layout_marginStart="6dp"
+            android:orientation="vertical">
 
-            <Spinner
-                android:id="@+id/spFilterGenre"
+            <TextView
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:minHeight="48dp"
-                android:popupBackground="@color/deep_navy_blue"
-                android:spinnerMode="dropdown" />
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:letterSpacing="0.08"
+                android:labelFor="@id/spFilterGenre"
+                android:text="GENRE"
+                android:textColor="#A1A1AA"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input"
+                android:gravity="center_vertical"
+                android:padding="0dp">
+
+                <Spinner
+                    android:id="@+id/spFilterGenre"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:minHeight="48dp"
+                    android:popupBackground="#242428"
+                    android:spinnerMode="dropdown" />
+
+            </LinearLayout>
 
         </LinearLayout>
 
     </LinearLayout>
-    <!-- RecyclerView -->
+
+    <!-- Section Divider -->
+
+    <View
+        android:id="@+id/libraryDivider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="24dp"
+        android:background="#3F3F46"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/filterLayout" />
+
+    <!-- Movie Library Header -->
+
+    <LinearLayout
+        android:id="@+id/libraryHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="18dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/libraryDivider">
+
+        <View
+            android:layout_width="3dp"
+            android:layout_height="18dp"
+            android:background="#E50914" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:letterSpacing="0.10"
+            android:text="MOVIE LIBRARY"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- Movie RecyclerView -->
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvMovies"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp"
+        android:paddingBottom="20dp"
         android:clipToPadding="false"
+        android:scrollbars="none"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/filterLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/libraryHeader"
+        app:layout_constraintBottom_toBottomOf="parent"
         tools:itemCount="3"
         tools:listitem="@layout/movie_design" />
 
-    <!-- Empty List Message -->
+    <!-- Empty Movie List Message -->
 
     <TextView
         android:id="@+id/tvNoMovies"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:gravity="center"
+        android:drawableTop="@drawable/ic_mw_list"
+        android:drawableTint="#FF505A"
+        android:drawablePadding="16dp"
         android:text="@string/no_movies"
-        android:textColor="@color/silver_blue"
+        android:textColor="#A1A1AA"
         android:textSize="16sp"
+        android:lineSpacingExtra="4dp"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@id/rvMovies"
-        app:layout_constraintEnd_toEndOf="@id/rvMovies"
         app:layout_constraintStart_toStartOf="@id/rvMovies"
-        app:layout_constraintTop_toTopOf="@id/rvMovies" />
+        app:layout_constraintEnd_toEndOf="@id/rvMovies"
+        app:layout_constraintTop_toTopOf="@id/rvMovies"
+        app:layout_constraintBottom_toBottomOf="@id/rvMovies" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
